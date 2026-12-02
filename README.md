@@ -1,70 +1,65 @@
-# Getting Started with Create React App
+# FBS — site de ma chaîne YouTube (front)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Site web en React pour présenter les vidéos et les « Fatmen » de ma chaîne YouTube Fatblack Sekai, avec espace d'administration des contenus.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![SuperTokens](https://img.shields.io/badge/Auth-SuperTokens-FF9933)
 
-In the project directory, you can run:
+## Contexte
 
-### `npm start`
+Mini-projet personnel (août 2022) : un site pour ma chaîne YouTube, mon premier projet complet front + back en autonomie. Le serveur est dans [`fbs-back`](https://github.com/clurgen/fbs-back).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Fonctionnalités
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Accueil avec carrousel des dernières vidéos.
+- Liste des vidéos par catégorie (`/videos`, `/videos/fbs`, `/videos/opening`, `/videos/rewiew`) avec pagination.
+- Fiche vidéo ; création, modification et suppression d'une vidéo (formulaires avec React Hook Form, envoi d'image).
+- Section « Fatmen » (fiches de personnages/éléments de la chaîne) avec le même cycle création / lecture / modification.
+- Authentification (inscription, connexion) via SuperTokens ; routes d'édition protégées.
+- Notifications (React-Toastify), troncature de texte, rendu HTML des descriptions.
 
-### `npm test`
+## Stack technique
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Domaine | Outils |
+|---|---|
+| Front | React 18 (Create React App), React Router 6, React-Bootstrap |
+| Formulaires | React Hook Form |
+| Auth | `supertokens-auth-react` |
+| Réseau | Axios, services par ressource (`article`, `fatman`, `user`) |
 
-### `npm run build`
+## Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── App.js                         routes + configuration SuperTokens
+└── components/
+    ├── services/                  appels API (article, fatman, user)
+    └── views/                     Home, Article, Fatman, User, Navbar, Header, Footer
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Installation et lancement
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start          # http://localhost:3000
+npm run build
+```
 
-### `npm run eject`
+Variable lue dans le code : `REACT_APP_HOST_API` (URL du back). Le back doit être démarré. [À COMPLÉTER : état de la mise en ligne actuelle du site]
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Captures d'écran
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+[À COMPLÉTER : capture de l'accueil]
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Ce que ce projet m'a appris
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Découper une application React en vues et services, et gérer le CRUD complet d'une ressource.
+- Mettre en place l'authentification avec un fournisseur dédié.
+- Travailler avec un back maison, l'envoi d'images et un déploiement.
 
-## Learn More
+## Pistes d'amélioration
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Retirer le fichier `.env.production` du dépôt (le suivi de ce type de fichier doit être évité) et fournir un `.env.example`.
+- Migrer de Create React App (non maintenu) vers Vite, passer en TypeScript, ajouter des tests.
+- Rendre le site responsive/accessible de façon vérifiée ; remplacer l'injection de HTML des descriptions par un rendu assaini.
